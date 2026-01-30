@@ -34,11 +34,11 @@ namespace MissingEncounterZonesPatcher
                 if (mezfLocation.Equals(winningRecordGetter)) continue;
 
                 ILocation winningRecord = state.PatchMod.Locations.GetOrAddAsOverride(winningRecordGetter);
-                winningRecord.ActorCellEncounterCell.Clear();
-                winningRecord.ActorCellEncounterCell.Concat(mezfLocation.ActorCellEncounterCell);
+                winningRecord.WorldspaceCellsAdded.Clear();
+                winningRecord.WorldspaceCellsAdded.Concat(mezfLocation.WorldspaceCellsAdded);
             }
             
-           foreach (var mezfCellBlock in mezfEntries.Cells.Records)
+            foreach (var mezfCellBlock in mezfEntries.Cells.Records)
             {
                 foreach(var mezfSubCellBlock in mezfCellBlock.SubBlocks)
                 {
